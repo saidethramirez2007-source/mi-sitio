@@ -1,0 +1,20 @@
+---
+import Seccion from "./ui/Seccion.astro";
+import { Image } from "astro:assets";
+import entrenamiento from "../assets/entrenamiento.png";
+---
+
+<Seccion id="sobre-mi" titulo="Nuestra pasión es el deporte">
+  <div data-revelar>
+    <Image
+      src={entrenamiento}
+      alt="Deportista realizando un entrenamiento de fuerza en un gimnasio con iluminación verde."
+      class="mb-8 w-full rounded-xl"
+    />
+    <p class="text-lg text-gris-800 md:text-xl">
+      En Pulso Sport vivimos la emoción del deporte en cada disciplina. Compartimos contenido
+      deportivo para informar, inspirar y conectar a quienes sienten la misma pasión por el
+      movimiento y la competencia.
+    </p>
+  </div>
+</Seccion>

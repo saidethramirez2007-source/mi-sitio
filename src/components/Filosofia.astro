@@ -1,0 +1,30 @@
+---
+/*
+  Sección Filosofía según el plan.
+*/
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+import { Image } from "astro:assets";
+import filosofia from "../assets/filosofia.png";
+---
+
+<Seccion id="filosofia" etiqueta="Filosofía" titulo="NO ES SOLO GANAR. ES NUNCA DEJAR DE INTENTAR.">
+  <div class="max-w-2xl" data-revelar>
+    <Image
+      src={filosofia}
+      alt="Equipo deportivo unido bajo luces de neón"
+      class="mb-8 w-full rounded-xl"
+    />
+    <p class="text-lg text-gris-400 md:text-xl">
+      Pulso Sport nace como un espacio digital para acercar las disciplinas deportivas a una nueva
+      generación. Queremos contar el deporte desde la emoción, el esfuerzo y las historias que
+      ocurren dentro y fuera de la cancha.
+    </p>
+
+    <div class="mt-8">
+      <Boton href="#inicio" variante="secundario">
+        CONOCE NUESTRA HISTORIA
+      </Boton>
+    </div>
+  </div>
+</Seccion>

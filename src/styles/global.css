@@ -1,0 +1,82 @@
+/*
+  Hoja de estilos global de Pulso Sport.
+  Tokens de diseño según el plan de la marca.
+*/
+
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+
+  --color-hueso: #101310; /* Fondo principal */
+  --color-hueso-claro: #1b211b; /* Superficie y tarjetas */
+  --color-tinta: #f7faf5; /* Texto principal */
+  --color-gris-200: #1b211b;
+  --color-gris-400: #bfc9bc; /* Texto suave */
+  --color-gris-600: #bfc9bc;
+  --color-gris-800: #465146; /* Borde 1px */
+  --color-acento: #c5fa5f; /* Color de marca */
+  --color-acento-oscuro: #aee645;
+
+  --font-sans: "Barlow Condensed", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-duro: none;
+  --shadow-duro-lg: none;
+}
+
+@layer base {
+  html {
+    @apply bg-hueso font-sans text-tinta antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-acento text-hueso;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

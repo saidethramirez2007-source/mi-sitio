@@ -1,0 +1,58 @@
+---
+/*
+  Tarjetas de Disciplinas destacadas:
+  Usa símbolos Unicode y fondos CSS como pide el plan.
+*/
+import Seccion from "./ui/Seccion.astro";
+import { Image } from "astro:assets";
+import futbol from "../assets/futbol.png";
+import baloncesto from "../assets/baloncesto.png";
+import atletismo from "../assets/atletismo.png";
+
+const disciplinas = [
+  {
+    nombre: "Fútbol",
+    icono: "⚽",
+    imagen: futbol,
+    descripcion: "Más que un partido: una pasión compartida.",
+  },
+  {
+    nombre: "Baloncesto",
+    icono: "🏀",
+    imagen: baloncesto,
+    descripcion: "Velocidad, estrategia y precisión en cada punto.",
+  },
+  {
+    nombre: "Atletismo",
+    icono: "🏃",
+    imagen: atletismo,
+    descripcion: "Cada meta comienza con un primer paso.",
+  },
+];
+---
+
+<Seccion id="disciplinas" etiqueta="Disciplinas" titulo="EN CADA JUGADA.">
+  <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3" data-revelar-cascada>
+    {disciplinas.map((item) => (
+      <article class="flex flex-col justify-between border border-gris-800 bg-hueso-claro p-6 transition duration-200 hover:border-acento">
+        <div>
+          <Image
+            src={item.imagen}
+            alt={`Fotografía deportiva de ${item.nombre}`}
+            class="mb-6 h-48 w-full rounded-lg object-cover"
+          />
+          <div class="mb-6 flex h-16 w-16 items-center justify-center border border-gris-800 bg-hueso text-3xl">
+            <span>{item.icono}</span>
+          </div>
+          <h3 class="text-2xl font-bold uppercase text-tinta">{item.nombre}</h3>
+          <p class="mt-3 text-sm text-gris-400 leading-relaxed">{item.descripcion}</p>
+        </div>
+        <div class="mt-6 border-t border-gris-800 pt-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-acento">
+            Disciplina oficial
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+</Seccion>

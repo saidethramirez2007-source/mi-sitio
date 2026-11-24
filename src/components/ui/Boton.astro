@@ -1,0 +1,32 @@
+---
+/*
+  Botón reutilizable de Pulso Sport:
+  Esquinas rectas de 0px, bordes de 1px, sin sombras.
+*/
+
+interface Props {
+  href?: string;
+  variante?: "primario" | "secundario";
+  type?: "button" | "submit";
+}
+
+const { href, variante = "primario", type = "button" } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-none border px-6 py-3 font-mono text-sm font-bold tracking-wider uppercase transition duration-200";
+
+const variantes = {
+  primario: "bg-acento text-hueso border-acento hover:bg-acento-oscuro",
+  secundario: "bg-hueso-claro text-tinta border-gris-800 hover:border-acento hover:text-acento",
+};
+---
+
+{href ? (
+  <a href={href} class:list={[base, variantes[variante]]}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={[base, variantes[variante]]}>
+    <slot />
+  </button>
+)}
