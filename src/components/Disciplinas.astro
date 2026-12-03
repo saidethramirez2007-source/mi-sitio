@@ -39,7 +39,7 @@ const disciplinas = [
           <Image
             src={item.imagen}
             alt={`Fotografía deportiva de ${item.nombre}`}
-            class="mb-6 h-48 w-full rounded-lg object-cover"
+            class="mb-6 h-48 w-full rounded-lg object-cover foto-deportiva"
           />
           <div class="mb-6 flex h-16 w-16 items-center justify-center border border-gris-800 bg-hueso text-3xl">
             <span>{item.icono}</span>
@@ -56,3 +56,17 @@ const disciplinas = [
     ))}
   </div>
 </Seccion>
+<style>
+  .foto-deportiva {
+    filter: grayscale(100%);
+    transition: filter 0.7s ease-in-out;
+  }
+
+  .foto-deportiva:hover {
+    filter: grayscale(0%);
+  }
+
+  .foto-deportiva:active {
+    filter: grayscale(0%);
+  }
+</style>

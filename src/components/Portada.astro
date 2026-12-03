@@ -13,11 +13,9 @@ import portada from "../assets/portada.png";
       El deporte se vive aquí
     </p>
 
-    <h1
-      class="mt-4 text-5xl leading-none font-bold tracking-tight text-tinta uppercase md:text-8xl"
-      data-revelar
-    >
-      EL DEPORTE SE <span class="text-acento">VIVE AQUÍ.</span>
+    <h1 class="mt-4 text-5xl leading-none font-bold tracking-tight text-tinta uppercase md:text-8xl titulo-animado">
+      <span class="frase frase-uno">EL DEPORTE SE</span>
+      <span class="frase frase-dos text-acento">VIVE AQUÍ.</span>
     </h1>
 
     <p class="mt-8 max-w-2xl text-lg text-gris-400 md:text-xl" data-revelar>
@@ -34,3 +32,33 @@ import portada from "../assets/portada.png";
     />
   </div>
 </section>
+<style>
+  .titulo-animado .frase {
+    display: inline-block;
+    animation: revelarTitulo 1s ease-out both;
+  }
+
+  .frase-dos {
+    animation-delay: 0.4s !important;
+  }
+
+  @keyframes revelarTitulo {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+      clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titulo-animado .frase {
+      animation: none;
+    }
+  }
+</style>
