@@ -40,6 +40,11 @@ const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
     />
     <meta name="google-site-verification" content="vljNjKxRs5RU8NWLjG-FNwhTIrj83mlGb3kC7QpRyog" />
     <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://mi-sitio-5z6.pages.dev/portada.png" />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:type" content="website" />
     <link rel="canonical" href={urlPagina} />
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
